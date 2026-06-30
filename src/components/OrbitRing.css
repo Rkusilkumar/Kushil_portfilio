@@ -1,0 +1,41 @@
+.orbit-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.orbit-track-outer { border-color: rgba(255, 255, 255, 0.05); }
+.orbit-track-middle { border-color: rgba(167, 139, 250, 0.1); }
+.orbit-track-inner { border-color: rgba(96, 165, 250, 0.12); }
+
+.orbit-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.orbit-spinner > * {
+  pointer-events: auto;
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.hero-stage:hover .orbit-spinner {
+  animation-play-state: paused !important;
+}

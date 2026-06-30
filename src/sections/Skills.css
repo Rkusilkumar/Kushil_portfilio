@@ -1,0 +1,178 @@
+.skills {
+  padding: 120px 0;
+  position: relative;
+}
+
+.skills-header {
+  max-width: 720px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.skill-card {
+  position: relative;
+  padding: 32px 28px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    border-color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.5s ease;
+  backdrop-filter: blur(10px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-color, var(--accent-violet));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 4;
+}
+
+/* spotlight glow following cursor */
+.skill-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    500px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--card-color, var(--accent-violet)) 18%, transparent),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-card:hover {
+  border-color: color-mix(in srgb, var(--card-color, var(--accent-violet)) 45%, transparent);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 24px 60px -20px color-mix(in srgb, var(--card-color, var(--accent-violet)) 30%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--card-color, var(--accent-violet)) 20%, transparent) inset;
+}
+
+.skill-card:hover::before { opacity: 1; }
+.skill-card:hover::after  { opacity: 1; }
+
+/* tilt glare */
+.skill-card .tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 3;
+  mix-blend-mode: overlay;
+}
+
+.skill-card-head,
+.skill-pills {
+  position: relative;
+  z-index: 2;
+}
+
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.skill-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--card-color, var(--accent-violet)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-color, var(--accent-violet)) 25%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card-color, var(--accent-violet));
+  font-size: 24px;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s ease;
+}
+
+.skill-card:hover .skill-card-icon {
+  transform: rotate(-10deg) scale(1.1);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--card-color, var(--accent-violet)) 35%, transparent);
+}
+
+.skill-card-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pill {
+  display: inline-block;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.skill-pill:hover {
+  background: color-mix(in srgb, var(--card-color, var(--accent-violet)) 18%, transparent);
+  border-color: color-mix(in srgb, var(--card-color, var(--accent-violet)) 55%, transparent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--card-color, var(--accent-violet)) 25%, transparent);
+}
+
+.skill-card-glow {
+  position: absolute;
+  bottom: -60%;
+  right: -30%;
+  width: 70%;
+  height: 70%;
+  background: var(--card-color, var(--accent-violet));
+  opacity: 0;
+  filter: blur(80px);
+  border-radius: 50%;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-card:hover .skill-card-glow {
+  opacity: 0.2;
+}
+
+@media (max-width: 768px) {
+  .skills { padding: 80px 0; }
+  .skills-header { margin-bottom: 40px; }
+  .skill-card { padding: 24px 20px; }
+}
